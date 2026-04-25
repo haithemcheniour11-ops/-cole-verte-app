@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoleVerte</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#e8f5e9;display:flex;justify-content:center;min-height:100vh;}
+#app{width:100%;max-width:420px;background:#f1f8f2;min-height:100vh;position:relative;padding-bottom:70px;}
+
+/* NAV */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid #ddd;display:flex;z-index:99;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0;border:none;background:none;cursor:pointer;font-family:inherit;font-size:9px;font-weight:800;color:#999;gap:2px;}
+.nb.on{color:#2d6a4f;}
+.nb span{font-size:19px;}
+
+/* SCREENS */
+.sc{display:none;padding:0 14px 16px;}
+.sc.on{display:block;}
+
+/* HEADER */
+.hdr{margin:0 -14px 16px;padding:40px 18px 30px;color:#fff;position:relative;overflow:hidden;}
+.hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:#f1f8f2;border-radius:22px 22px 0 0;}
+.hdr h1{font-size:24px;font-weight:900;margin-bottom:3px;}
+.hdr p{font-size:12px;opacity:.8;font-weight:700;}
+
+/* CARDS */
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.card h3{font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:13px;border-radius:13px;border:none;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:8px;text-align:center;}
+.btn:active{opacity:.85;}
+.g{background:#2d6a4f;color:#fff;}
+.pk{background:#e91e8c;color:#fff;}
+.bl{background:#0d47a1;color:#fff;}
+.go{background:#f59e0b;color:#fff;}
+.out{background:#fff;border:2px solid #2d6a4f;color:#2d6a4f;}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.st{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.st big{display:block;font-size:20px;font-weight:900;color:#1a2e20;}
+.st small{display:block;font-size:9px;font-weight:700;color:#888;margin-top:2px;}
+
+/* LEADERBOARD */
+.lbrow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-radius:12px;margin-bottom:7px;}
+.lbrow.gold{border:1.5px solid #ffb800;}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;}
+.rk{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:#eee;color:#888;flex-shrink:0;}
+
+/* SHOP */
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
+.si{background:#fff;border-radius:14px;padding:13px;text-align:center;border:1.5px solid #eee;cursor:pointer;}
+.si:active{transform:scale(.97);}
+.si big{display:block;font-size:28px;margin-bottom:5px;}
+.si b{display:block;font-size:11px;color:#1a2e20;margin-bottom:4px;}
+.si span{font-size:10px;color:#f59e0b;font-weight:900;}
+
+/* DONATION AMOUNTS */
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.am{padding:10px 4px;border-radius:11px;border:2px solid #ddd;background:#fff;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;}
+.am.on{border-color:#0d47a1;background:#e3f2fd;color:#0d47a1;}
+
+/* MAP */
+.map-wrap{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.mfilt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;}
+.mfilt::-webkit-scrollbar{display:none;}
+.mf{flex-shrink:0;padding:5px 12px;border-radius:20px;border:none;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;background:#eee;color:#666;}
+.mf.on{background:#2d6a4f;color:#fff;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#888;}
+.ld{width:9px;height:9px;border-radius:50%;}
+
+/* PHOTO ZONE */
+.pz{border:2.5px dashed #52b788;border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#eafaf0;margin-bottom:10px;position:relative;overflow:hidden;}
+.pz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cnt-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px;border:1.5px solid #eee;margin-bottom:10px;}
+.cb{width:38px;height:38px;border-radius:10px;border:none;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center;}
+.ov.on{display:flex;}
+.sh{background:#fff;border-radius:22px 22px 0 0;padding:18px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;}
+.sh-bar{width:36px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 14px;}
+.inp{width:100%;padding:11px;border:2px solid #ddd;border-radius:10px;font-family:inherit;font-size:13px;font-weight:600;outline:none;color:#1a2e20;margin-bottom:9px;}
+.inp:focus{border-color:#2d6a4f;}
+.lbl{font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block;}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.ab{padding:9px 5px;border-radius:11px;border:2px solid #ddd;background:#fff;font-family:inherit;font-size:9px;font-weight:800;cursor:pointer;text-align:center;}
+.ab.on{border-color:#2d6a4f;background:#d8f3dc;color:#2d6a4f;}
+.ab big{display:block;font-size:14px;font-weight:900;}
+
+/* TOAST */
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-70px);background:#1a3a28;color:#fff;padding:10px 18px;border-radius:12px;font-size:12px;font-weight:700;z-index:500;transition:transform .3s;pointer-events:none;white-space:nowrap;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+
+/* PROGRESS BAR */
+.pb{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin-top:6px;}
+.pf{height:100%;background:linear-gradient(90deg,#e91e8c,#ff6b9d);border-radius:5px;transition:width 1.2s ease;}
+
+/* JOURNEY */
+.jw{position:relative;height:76px;margin:10px 0;}
+.jline{position:absolute;top:26px;left:8%;right:8%;height:3px;background:#eee;border-radius:2px;}
+.jprog{position:absolute;top:26px;left:8%;height:3px;background:#e91e8c;border-radius:2px;width:0%;transition:width .6s;}
+.jstops{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 6%;}
+.jstop{display:flex;flex-direction:column;align-items:center;gap:4px;width:42px;}
+.jdot{width:20px;height:20px;border-radius:50%;background:#eee;margin-top:16px;font-size:10px;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.jdot.on{background:#e91e8c;}
+.jmv{position:absolute;top:12px;font-size:16px;transition:left .9s cubic-bezier(.34,1.2,.64,1);}
+.jlbl{font-size:7px;font-weight:700;color:#888;text-align:center;line-height:1.2;}
+
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(720deg)}}
+.cfp{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:999;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ── ÉCRAN 0 : ACCUEIL ── -->
+<div class="sc on" id="s0">
+  <div class="hdr" style="background:linear-gradient(135deg,#1a3a28,#2d6a4f);">
+    <h1>🌿 EcoleVerte</h1>
+    <p>Notre lycée agit pour la planète</p>
+  </div>
+
+  <div class="stats">
+    <div class="st" style="border-top:3px solid #f4511e;">
+      <big id="c0">0</big><small>Bouteilles ce mois</small>
+    </div>
+    <div class="st" style="border-top:3px solid #7b1fa2;">
+      <big id="c1">0</big><small>Ramettes papier</small>
+    </div>
+    <div class="st" style="border-top:3px solid #e91e8c;">
+      <big id="c2">0</big><small>Bouchons collectés</small>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#2d6a4f,#52b788);color:#fff;cursor:pointer;" onclick="go(2)">
+    <div style="font-size:11px;font-weight:800;opacity:.75;margin-bottom:4px;">ACTION DU JOUR</div>
+    <div style="font-size:14px;font-weight:900;">📸 Confirme tes bouchons collectés !</div>
+    <div style="font-size:11px;opacity:.8;margin-top:4px;">Gagne des points maintenant →</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+    <button class="btn g" onclick="go(1)" style="margin:0;">🌍 Simulation</button>
+    <button class="btn pk" onclick="go(2)" style="margin:0;">📸 Confirmer</button>
+    <button class="btn" style="margin:0;background:#0d47a1;color:#fff;" onclick="go(3)">🗺️ Carte</button>
+    <button class="btn go" onclick="go(4)" style="margin:0;">🏆 Classement</button>
+  </div>
+  <button class="btn bl" onclick="go(5)">💙 Faire un don à l'association</button>
+
+  <div style="background:#1a3a28;border-radius:14px;padding:12px;color:#fff;display:flex;gap:0;">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+      <div style="font-size:15px;font-weight:900;">2,4 t</div><div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">CO₂ évité</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+      <div style="font-size:15px;font-weight:900;">124</div><div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">Arbres préservés</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-size:15px;font-weight:900;">2</div><div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">Fauteuils financés</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ÉCRAN 1 : SIMULATION ── -->
+<div class="sc" id="s1">
+  <div class="hdr" style="background:linear-gradient(135deg,#1b5e20,#2d6a4f);">
+    <h1>🌍 Et si on recyclait…</h1>
+    <p>Découvre l'impact réel de nos gestes</p>
+  </div>
+
+  <div style="display:flex;gap:7px;margin-bottom:12px;">
+    <button class="btn g" id="tP" onclick="setT('p')" style="margin:0;flex:1;">🍶 Plastique</button>
+    <button class="btn out" id="tR" onclick="setT('r')" style="margin:0;flex:1;">📄 Papier</button>
+  </div>
+
+  <div class="card">
+    <div style="text-align:center;font-size:38px;font-weight:900;color:#1a2e20;" id="qnum">1 240</div>
+    <div style="text-align:center;font-size:12px;color:#888;font-weight:600;margin-bottom:12px;" id="qunit">bouteilles plastique ce mois</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:11px;font-weight:700;color:#888;">Quantité recyclée</span>
+      <span style="font-size:14px;font-weight:900;color:#2d6a4f;" id="pct">50%</span>
+    </div>
+    <input type="range" id="sl" min="0" max="100" value="50"
+      style="width:100%;accent-color:#2d6a4f;height:6px;"
+      oninput="updateSim(this.value)">
+    <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:#aaa;margin-top:4px;">
+      <span>0%</span><span>100% recyclé</span>
+    </div>
+  </div>
+
+  <!-- SCÈNE -->
+  <div style="border-radius:16px;overflow:hidden;height:180px;position:relative;margin-bottom:12px;">
+    <div id="bad" style="position:absolute;inset:0;background:linear-gradient(180deg,#607d8b,#455a64,#4e342e);display:flex;align-items:flex-end;padding-bottom:12px;justify-content:center;">
+      <div style="font-size:24px;filter:grayscale(1);opacity:.2;" id="a1">🐢 🐬 🦅</div>
+    </div>
+    <div id="good" style="position:absolute;inset:0;background:linear-gradient(180deg,#81d4fa,#29b6f6,#039be5);display:flex;align-items:flex-end;padding-bottom:12px;justify-content:center;clip-path:inset(0 50% 0 0);transition:clip-path .3s;">
+      <div style="font-size:24px;">🐢 🐬 🦅</div>
+    </div>
+    <div style="position:absolute;top:0;bottom:0;width:3px;background:#fff;left:50%;transition:left .3s;z-index:5;" id="divl"></div>
+    <div style="position:absolute;top:9px;left:10px;font-size:9px;font-weight:800;color:rgba(255,255,255,.85);z-index:6;">Sans recyclage</div>
+    <div style="position:absolute;top:9px;right:10px;font-size:9px;font-weight:800;color:rgba(255,255,255,.85);z-index:6;">Avec recyclage</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;">
+    <div style="background:#d8f3dc;border-radius:11px;padding:9px 5px;text-align:center;">
+      <div style="font-size:15px;font-weight:900;color:#2d6a4f;" id="ia">12</div>
+      <div style="font-size:8px;font-weight:700;color:#2d6a4f;margin-top:2px;">Animaux sauvés</div>
+    </div>
+    <div style="background:#d8f3dc;border-radius:11px;padding:9px 5px;text-align:center;">
+      <div style="font-size:15px;font-weight:900;color:#2d6a4f;" id="iw">620L</div>
+      <div style="font-size:8px;font-weight:700;color:#2d6a4f;margin-top:2px;">Eau économisée</div>
+    </div>
+    <div style="background:#d8f3dc;border-radius:11px;padding:9px 5px;text-align:center;">
+      <div style="font-size:15px;font-weight:900;color:#2d6a4f;" id="it">6</div>
+      <div style="font-size:8px;font-weight:700;color:#2d6a4f;margin-top:2px;">Arbres préservés</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Équivalences</h3>
+    <div id="eqbody"></div>
+  </div>
+</div>
+
+<!-- ── ÉCRAN 2 : CONFIRMATION BOUCHONS ── -->
+<div class="sc" id="s2">
+  <div class="hdr" style="background:linear-gradient(135deg,#880e4f,#e91e8c);">
+    <h1>📸 Confirmer mes bouchons</h1>
+    <p>Photographie, compte et valide !</p>
+  </div>
+
+  <div class="card">
+    <h3>Étape 1 — Photo de tes bouchons</h3>
+    <div class="pz" id="pzone" onclick="document.getElementById('fi').click()">
+      <img id="pimg" src="" style="display:none;">
+      <div id="pph" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div style="font-size:36px;">📷</div>
+        <div style="font-size:12px;font-weight:700;color:#2d6a4f;">Appuie pour prendre une photo</div>
+        <div style="font-size:10px;color:#888;font-weight:600;">ou choisir depuis la galerie</div>
+      </div>
+    </div>
+    <input type="file" id="fi" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(event)">
+  </div>
+
+  <div class="card">
+    <h3>Étape 2 — Nombre de bouchons</h3>
+    <div class="cnt-row">
+      <button class="cb" style="background:#d8f3dc;color:#2d6a4f;" onclick="chg(-10)">−10</button>
+      <button class="cb" style="background:#d8f3dc;color:#2d6a4f;" onclick="chg(-1)">−</button>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:34px;font-weight:900;color:#1a2e20;" id="bc">25</div>
+        <div style="font-size:10px;color:#888;font-weight:700;">bouchons</div>
+      </div>
+      <button class="cb" style="background:#2d6a4f;color:#fff;" onclick="chg(1)">+</button>
+      <button class="cb" style="background:#2d6a4f;color:#fff;" onclick="chg(10)">+10</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+      <button class="btn out btn-sm" style="padding:7px;margin:0;font-size:11px;" onclick="setBC(25)">25</button>
+      <button class="btn out btn-sm" style="padding:7px;margin:0;font-size:11px;" onclick="setBC(50)">50</button>
+      <button class="btn out btn-sm" style="padding:7px;margin:0;font-size:11px;" onclick="setBC(100)">100</button>
+      <button class="btn out btn-sm" style="padding:7px;margin:0;font-size:11px;" onclick="setBC(200)">200</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Étape 3 — Ton identité</h3>
+    <label class="lbl">Prénom</label>
+    <input class="inp" id="cname" placeholder="Ex : Amira" type="text">
+    <label class="lbl">Classe</label>
+    <input class="inp" id="cclass" placeholder="Ex : 3ème A" type="text">
+  </div>
+
+  <div style="background:#d8f3dc;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+    <div style="font-size:26px;">🔴</div>
+    <div>
+      <div style="font-size:17px;font-weight:900;color:#2d6a4f;" id="ptprev">+25 pts</div>
+      <div style="font-size:11px;color:#52b788;font-weight:600;">pour 25 bouchons apportés</div>
+    </div>
+  </div>
+  <button class="btn pk" onclick="submitB()">✅ Valider ma contribution</button>
+
+  <div style="height:16px;"></div>
+
+  <!-- BOUCHONS D'AMOUR -->
+  <div class="card">
+    <h3>Le voyage d'un bouchon — Bouchons d'Amour</h3>
+    <div class="jw" id="jw">
+      <div class="jline"></div>
+      <div class="jprog" id="jp"></div>
+      <div class="jstops">
+        <div class="jstop"><div class="jdot" id="jd0">🔴</div><div class="jlbl">École</div></div>
+        <div class="jstop"><div class="jdot" id="jd1">🚛</div><div class="jlbl">Collecte</div></div>
+        <div class="jstop"><div class="jdot" id="jd2">🏭</div><div class="jlbl">Tri</div></div>
+        <div class="jstop"><div class="jdot" id="jd3">♿</div><div class="jlbl">Fauteuil</div></div>
+        <div class="jstop"><div class="jdot" id="jd4">🧒</div><div class="jlbl">Enfant aidé</div></div>
+      </div>
+      <div class="jmv" id="jmv" style="left:7%;">🔵</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+      <span style="font-size:12px;font-weight:800;">Objectif mensuel</span>
+      <span style="font-size:12px;font-weight:800;color:#e91e8c;" id="bctotal">6 800 / 10 000</span>
+    </div>
+    <div class="pb"><div class="pf" id="pbf" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- ── ÉCRAN 3 : CARTE ── -->
+<div class="sc" id="s3">
+  <div class="hdr" style="background:linear-gradient(135deg,#0d47a1,#1565c0);">
+    <h1>🗺️ Carte du lycée</h1>
+    <p>Trouve une poubelle de tri près de toi</p>
+  </div>
+
+  <div class="mfilt" id="mf">
+    <button class="mf on" onclick="filt('all',this)">Tous</button>
+    <button class="mf" onclick="filt('plastic',this)">🍶 Plastique</button>
+    <button class="mf" onclick="filt('paper',this)">📄 Papier</button>
+    <button class="mf" onclick="filt('caps',this)">🔴 Bouchons</button>
+    <button class="mf" onclick="filt('gen',this)">🗑️ Général</button>
+  </div>
+
+  <div class="map-wrap">
+    <svg id="svgmap" viewBox="0 0 370 390" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:'Nunito',sans-serif;">
+      <!-- Fond gazon -->
+      <rect width="370" height="390" fill="#c8e6c9"/>
+      <!-- Route bas -->
+      <rect x="0" y="358" width="370" height="32" fill="#cfd8dc"/>
+      <text x="185" y="378" text-anchor="middle" fill="#78909c" font-size="10" font-weight="700">Rue principale</text>
+      <!-- Entrée -->
+      <rect x="145" y="335" width="80" height="26" rx="4" fill="#a1887f"/>
+      <text x="185" y="351" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">ENTRÉE PRINCIPALE</text>
+      <!-- Chemin central vertical -->
+      <rect x="177" y="10" width="16" height="330" fill="#dcedc8" rx="3"/>
+      <!-- Chemin central horizontal -->
+      <rect x="10" y="165" width="350" height="16" fill="#dcedc8" rx="3"/>
+
+      <!-- ADMINISTRATION — haut gauche -->
+      <rect x="12" y="12" width="155" height="38" rx="9" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="89" y="35" text-anchor="middle" fill="#0d47a1" font-size="10" font-weight="900">ADMINISTRATION</text>
+
+      <!-- BLOC MATHÉMATIQUES — haut droite -->
+      <rect x="203" y="12" width="155" height="38" rx="9" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+      <text x="280" y="35" text-anchor="middle" fill="#4a148c" font-size="10" font-weight="900">BLOC MATHS</text>
+
+      <!-- BLOC TECHNIQUES — milieu gauche -->
+      <rect x="12" y="88" width="155" height="38" rx="9" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="89" y="111" text-anchor="middle" fill="#e65100" font-size="10" font-weight="900">BLOC TECHNIQUES</text>
+
+      <!-- BUVETTE — milieu droite -->
+      <rect x="203" y="88" width="155" height="38" rx="9" fill="#e8f5e9" stroke="#388e3c" stroke-width="1.5"/>
+      <text x="280" y="111" text-anchor="middle" fill="#1b5e20" font-size="10" font-weight="900">BUVETTE</text>
+
+      <!-- RÉFECTOIRE — bas gauche -->
+      <rect x="12" y="190" width="155" height="38" rx="9" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+      <text x="89" y="213" text-anchor="middle" fill="#b71c1c" font-size="10" font-weight="900">RÉFECTOIRE</text>
+
+      <!-- TERRAIN DE SPORT — bas droite -->
+      <rect x="203" y="190" width="155" height="100" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+      <text x="280" y="213" text-anchor="middle" fill="#1b5e20" font-size="10" font-weight="900">TERRAIN DE SPORT</text>
+      <rect x="218" y="222" width="125" height="58" rx="3" fill="none" stroke="#a5d6a7" stroke-width="1.2"/>
+      <line x1="280" y1="222" x2="280" y2="280" stroke="#a5d6a7" stroke-width=".8"/>
+      <circle cx="280" cy="251" r="12" fill="none" stroke="#a5d6a7" stroke-width=".8"/>
+      <rect x="218" y="235" width="22" height="32" rx="2" fill="none" stroke="#a5d6a7" stroke-width=".8"/>
+      <rect x="320" y="235" width="22" height="32" rx="2" fill="none" stroke="#a5d6a7" stroke-width=".8"/>
+
+      <!-- POUBELLES -->
+      <g id="bgg"></g>
+    </svg>
+  </div>
+
+  <div class="card" id="binfo" style="display:none;border-left:4px solid #2d6a4f;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;">
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#1a2e20;" id="bname"></div>
+        <div style="font-size:11px;color:#888;font-weight:600;margin-top:1px;" id="bloc"></div>
+      </div>
+      <span id="bbadge" style="padding:3px 9px;border-radius:20px;font-size:9px;font-weight:800;"></span>
+    </div>
+    <div style="font-size:11px;color:#888;font-weight:600;" id="bstat"></div>
+  </div>
+
+  <div class="legend">
+    <div class="li"><div class="ld" style="background:#1565c0;"></div>Plastique</div>
+    <div class="li"><div class="ld" style="background:#2e7d32;"></div>Papier</div>
+    <div class="li"><div class="ld" style="background:#e91e8c;"></div>Bouchons</div>
+    <div class="li"><div class="ld" style="background:#f59e0b;"></div>Général</div>
+  </div>
+</div>
+
+<!-- ── ÉCRAN 4 : CLASSEMENT + BOUTIQUE ── -->
+<div class="sc" id="s4">
+  <div class="hdr" style="background:linear-gradient(135deg,#7b5800,#ffb800);">
+    <h1>🏆 Éco-Héros</h1>
+    <p>Top 10 → jetons pour la boutique</p>
+  </div>
+
+  <!-- JETONS -->
+  <div style="background:linear-gradient(135deg,#7b5800,#ffb800);border-radius:14px;padding:13px;color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+    <div style="font-size:26px;">🪙</div>
+    <div>
+      <div style="font-size:10px;opacity:.75;font-weight:700;">Tes jetons</div>
+      <div style="font-size:20px;font-weight:900;" id="myTok">0 jeton</div>
+    </div>
+  </div>
+
+  <button class="btn g" onclick="openModal()">➕ Ajouter mes points recyclage</button>
+
+  <!-- PODIUM -->
+  <div id="podium" style="margin-bottom:12px;"></div>
+
+  <!-- LISTE -->
+  <div style="font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Classement complet</div>
+  <div id="lbList"></div>
+
+  <!-- BOUTIQUE -->
+  <div style="font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px;">🛍️ Boutique — Top 10 seulement</div>
+  <div class="shop-grid">
+    <div class="si" onclick="buy('cinema',50)">
+      <big>🎬</big><b>Ticket de cinéma</b><span>🪙 50 jetons</span>
+      <div style="font-size:9px;color:#888;margin-top:3px;">Ciné-Club partenaire</div>
+    </div>
+    <div class="si" onclick="buy('tshirt',80)">
+      <big>👕</big><b>T-shirt EcoleVerte</b><span>🪙 80 jetons</span>
+      <div style="font-size:9px;color:#888;margin-top:3px;">Tailles S à XL</div>
+    </div>
+    <div class="si" onclick="buy('stylo',20)">
+      <big>✏️</big><b>Stylo recyclé</b><span>🪙 20 jetons</span>
+      <div style="font-size:9px;color:#888;margin-top:3px;">En plastique recyclé</div>
+    </div>
+    <div class="si" onclick="buy('gourde',60)">
+      <big>🫙</big><b>Gourde inox</b><span>🪙 60 jetons</span>
+      <div style="font-size:9px;color:#888;margin-top:3px;">Gravée EcoleVerte</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ÉCRAN 5 : DON ── -->
+<div class="sc" id="s5">
+  <div class="hdr" style="background:linear-gradient(135deg,#0d47a1,#1976d2);">
+    <h1>💙 Faire un don</h1>
+    <p>Soutiens nos actions écologiques</p>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0d47a1,#1565c0);border-radius:16px;padding:18px;color:#fff;text-align:center;margin-bottom:12px;">
+    <div style="font-size:36px;margin-bottom:8px;">🌍</div>
+    <div style="font-size:16px;font-weight:900;margin-bottom:5px;">Chaque dinar compte</div>
+    <div style="font-size:11px;opacity:.8;font-weight:600;line-height:1.5;">Tes dons financent les poubelles de tri, la collecte Bouchons d'Amour et les projets verts de notre lycée.</div>
+  </div>
+
+  <div style="font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Choisir un montant</div>
+  <div class="amts" id="amtg">
+    <button class="am" onclick="selA(this,2)">2 DT</button>
+    <button class="am on" onclick="selA(this,5)">5 DT</button>
+    <button class="am" onclick="selA(this,10)">10 DT</button>
+    <button class="am" onclick="selA(this,20)">20 DT</button>
+  </div>
+  <input class="inp" type="number" id="camt" placeholder="Montant personnalisé (DT)" min="1" oninput="setCA(this.value)">
+
+  <div style="font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Mode de paiement</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;" id="pms">
+    <button class="btn out" style="padding:9px;margin:0;font-size:10px;" onclick="selP(this)">💳 Carte</button>
+    <button class="btn out" style="padding:9px;margin:0;font-size:10px;" onclick="selP(this)">📱 Mobile</button>
+    <button class="btn out" style="padding:9px;margin:0;font-size:10px;" onclick="selP(this)">🏦 Espèces</button>
+  </div>
+
+  <div class="card" style="border:2px solid #e3f2fd;">
+    <h3 style="color:#0d47a1;">Impact de ton don de <span id="dshow">5 DT</span></h3>
+    <div id="dimp"></div>
+  </div>
+
+  <div class="card" style="background:#f3f9ff;border:2px solid #e3f2fd;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span style="font-size:12px;font-weight:700;color:#888;">Total</span>
+      <span style="font-size:22px;font-weight:900;color:#0d47a1;" id="dtotal">5 DT</span>
+    </div>
+    <button class="btn bl" onclick="confDon()">💙 Confirmer le don</button>
+  </div>
+
+  <div class="card">
+    <h3>Dons récents</h3>
+    <div id="donlist"></div>
+  </div>
+
+  <div style="background:#1a3a28;border-radius:14px;padding:12px;color:#fff;display:flex;gap:0;margin-bottom:16px;">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+      <div style="font-size:16px;font-weight:900;" id="totcol">187 DT</div>
+      <div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">Total collecté</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+      <div style="font-size:16px;font-weight:900;">42</div>
+      <div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">Donateurs</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-size:16px;font-weight:900;">3</div>
+      <div style="font-size:9px;opacity:.55;font-weight:700;margin-top:2px;">Projets financés</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <button class="nb on" id="nb0" onclick="go(0)"><span>🏠</span>Accueil</button>
+  <button class="nb" id="nb1" onclick="go(1)"><span>🌍</span>Simulation</button>
+  <button class="nb" id="nb2" onclick="go(2)"><span>📸</span>Confirmer</button>
+  <button class="nb" id="nb3" onclick="go(3)"><span>🗺️</span>Carte</button>
+  <button class="nb" id="nb4" onclick="go(4)"><span>🏆</span>Classement</button>
+</nav>
+
+<!-- ── MODAL AJOUT POINTS ── -->
+<div class="ov" id="mod" onclick="closeMod(event)">
+  <div class="sh">
+    <div class="sh-bar"></div>
+    <div style="font-size:16px;font-weight:900;color:#1a2e20;margin-bottom:13px;">Ajouter mes points ♻️</div>
+    <label class="lbl">Prénom</label>
+    <input class="inp" id="mn" placeholder="Ex : Amira" type="text">
+    <label class="lbl">Classe</label>
+    <input class="inp" id="mc" placeholder="Ex : 3ème A" type="text">
+    <label class="lbl" style="margin-bottom:7px;">Mon action</label>
+    <div class="ag">
+      <button class="ab on" onclick="sAct(this,5)"><big>+5 pts</big>🍶 Bouteille déposée</button>
+      <button class="ab" onclick="sAct(this,10)"><big>+10 pts</big>📄 100 feuilles recyclées</button>
+      <button class="ab" onclick="sAct(this,3)"><big>+3 pts</big>🔴 Bouchons apportés</button>
+      <button class="ab" onclick="sAct(this,50)"><big>+50 pts</big>🏆 Défi complété</button>
+      <button class="ab" onclick="sAct(this,20)"><big>+20 pts</big>📲 App partagée</button>
+      <button class="ab" onclick="sAct(this,100)"><big>+100 pts</big>🌿 Semaine verte</button>
+    </div>
+    <button class="btn g" onclick="subPts()">Valider 🎉</button>
+  </div>
+</div>
+
+<!-- ── MODAL BOUTIQUE ── -->
+<div class="ov" id="shopMod" onclick="closeShop(event)">
+  <div class="sh" id="shopSh" style="text-align:center;"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────
+// ÉTAT
+// ─────────────────────────────
+const KEY = 'ev_lb3';
+let ST = {
+  simType: 'p', simPct: 50,
+  selPts: 5, bcount: 25, photoOk: false,
+  donAmt: 5, capIv: null, activeFilter: 'all',
+  totalDon: 187,
+  dons: [
+    {n:'Prof. Manai', a:20, m:'Fier de vous !'},
+    {n:'Sonia K.', a:5, m:'Allez EcoleVerte 💚'},
+    {n:'Haithem B.', a:10, m:'Pour les poubelles !'},
+  ],
+  bins: [
+    {x:89, y:42,  t:'plastic', n:'Plastique — Administration',       l:'Couloir entrée direction',     s:'Vidangée ce matin',   full:false},
+    {x:280,y:42,  t:'paper',   n:'Papier — Bloc Mathématiques',       l:'Entrée bloc maths, gauche',    s:'À moitié pleine',     full:false},
+    {x:89, y:122, t:'caps',    n:'Bouchons — Bloc Techniques',        l:'Couloir atelier, droite',      s:'Bonne capacité',      full:false},
+    {x:280,y:122, t:'plastic', n:'Plastique — Buvette',               l:'Côté droit de la buvette',    s:'⚠️ Presque pleine !', full:true },
+    {x:89, y:230, t:'gen',     n:'Général — Réfectoire',              l:'Entrée cantine, couloir',      s:'Vidangée hier soir',  full:false},
+    {x:280,y:255, t:'paper',   n:'Papier — Terrain de sport',         l:'Vestiaire, côté gauche',       s:'Peu utilisée',        full:false},
+    {x:185,y:148, t:'caps',    n:'Bouchons — Couloir central',        l:'Milieu de la cour principale', s:'Collecte demain',     full:false},
+    {x:185,y:185, t:'gen',     n:'Général — Passage central',         l:'Entre réfectoire et sport',    s:'Capacité normale',    full:false},
+  ]
+};
+const bc={plastic:'#1565c0',paper:'#2e7d32',caps:'#e91e8c',gen:'#f59e0b'};
+const bn={plastic:'Plastique',paper:'Papier',caps:'Bouchons',gen:'Général'};
+const TOKS=[100,85,70,55,45,35,30,25,20,15];
+function getLb(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return[];}}
+function saveLb(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+
+// ─────────────────────────────
+// NAVIGATION
+// ─────────────────────────────
+function go(i){
+  if(ST.capIv){clearInterval(ST.capIv);ST.capIv=null;}
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s'+i).classList.add('on');
+  document.getElementById('nb'+i).classList.add('on');
+  if(i===0) initAcc();
+  if(i===1) initSim();
+  if(i===2) initB();
+  if(i===3) renderMap();
+  if(i===4) renderLB();
+  if(i===5) initDon();
+  window.scrollTo(0,0);
+}
+
+// ─────────────────────────────
+// ACCUEIL
+// ─────────────────────────────
+function initAcc(){
+  aC(document.getElementById('c0'),1240,1100);
+  aC(document.getElementById('c1'),380,900);
+  const lb=getLb();
+  const extra=lb.reduce((s,p)=>s+(p.bouchons||0),0);
+  aC(document.getElementById('c2'),6800+extra,1300);
+}
+function aC(el,target,ms){
+  let t0=null;
+  requestAnimationFrame(function r(ts){
+    if(!t0)t0=ts;
+    const p=Math.min((ts-t0)/ms,1);
+    el.textContent=Math.floor((1-Math.pow(1-p,3))*target).toLocaleString('fr');
+    if(p<1)requestAnimationFrame(r);
+    else{el.textContent=target.toLocaleString('fr');}
+  });
+}
+
+// ─────────────────────────────
+// SIMULATION
+// ─────────────────────────────
+const SD={p:{q:1240,u:'bouteilles plastique ce mois',a:24,w:620,t:12},r:{q:380,u:'ramettes de papier ce mois',a:8,w:380,t:38}};
+function setT(v){
+  ST.simType=v;
+  document.getElementById('tP').className='btn '+(v==='p'?'g':'out');
+  document.getElementById('tR').className='btn '+(v==='r'?'g':'out');
+  updateSim(ST.simPct);
+}
+function updateSim(pct){
+  ST.simPct=parseInt(pct);
+  const p=ST.simPct, d=SD[ST.simType];
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('qnum').textContent=d.q.toLocaleString('fr');
+  document.getElementById('qunit').textContent=d.u;
+  document.getElementById('good').style.clipPath=`inset(0 ${100-p}% 0 0)`;
+  document.getElementById('divl').style.left=p+'%';
+  const f=p/100;
+  document.getElementById('ia').textContent=Math.round(d.a*f);
+  document.getElementById('iw').textContent=Math.round(d.w*f)+'L';
+  document.getElementById('it').textContent=Math.round(d.t*f);
+  const n=Math.round(d.q*f);
+  const rows=ST.simType==='p'?[
+    [n,'bouteilles récupérées'],
+    [Math.round(n*.5),'litres d\'eau économisés'],
+    [Math.round(n/200),'kg de CO₂ évités'],
+  ]:[
+    [n*100,'feuilles économisées'],
+    [Math.round(n/10),'arbres préservés'],
+    [Math.round(n*2.5),'litres d\'eau économisés'],
+  ];
+  document.getElementById('eqbody').innerHTML=rows.map(([v,l])=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #eee;font-size:11px;color:#888;font-weight:600;">
+      <span style="font-size:13px;font-weight:900;color:#2d6a4f;min-width:65px;">${Number(v).toLocaleString('fr')}</span>${l}
+    </div>`).join('');
+}
+function initSim(){updateSim(ST.simPct);}
+
+// ─────────────────────────────
+// BOUCHONS + CONFIRMATION PHOTO
+// ─────────────────────────────
+function handlePhoto(e){
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=document.getElementById('pimg');
+    img.src=ev.target.result; img.style.display='block';
+    document.getElementById('pph').style.display='none';
+    ST.photoOk=true; toast('📷 Photo enregistrée !');
+  };
+  r.readAsDataURL(f);
+}
+function chg(d){
+  ST.bcount=Math.max(1,ST.bcount+d);
+  document.getElementById('bc').textContent=ST.bcount;
+  document.getElementById('ptprev').textContent='+'+ST.bcount+' pts';
+}
+function setBC(n){
+  ST.bcount=n;
+  document.getElementById('bc').textContent=n;
+  document.getElementById('ptprev').textContent='+'+n+' pts';
+}
+function submitB(){
+  const name=document.getElementById('cname').value.trim();
+  const cls=document.getElementById('cclass').value.trim();
+  if(!name){toast('👋 Saisis ton prénom !');return;}
+  if(!ST.photoOk){toast('📷 Prends une photo de tes bouchons d\'abord !');return;}
+  const lb=getLb();
+  const COLS=['#e91e8c','#2d6a4f','#0288d1','#f59e0b','#7b1fa2','#e65100','#00695c','#c62828','#0277bd','#558b2f'];
+  const ex=lb.find(p=>p.name.toLowerCase()===name.toLowerCase());
+  if(ex){ex.pts+=ST.bcount;ex.bouchons=(ex.bouchons||0)+ST.bcount;}
+  else lb.push({name,cls:cls||'?',pts:ST.bcount,bouchons:ST.bcount,col:COLS[lb.length%COLS.length]});
+  saveLb(lb);
+  floatScore(ST.bcount);
+  spawnConf(document.getElementById('ptprev'));
+  toast('✅ +'+ST.bcount+' pts pour '+name+' ! 🎉');
+  ST.photoOk=false;
+  document.getElementById('pimg').style.display='none';
+  document.getElementById('pph').style.display='flex';
+  document.getElementById('fi').value='';
+  ST.bcount=25;
+  document.getElementById('bc').textContent='25';
+  document.getElementById('cname').value='';
+  document.getElementById('cclass').value='';
+}
+
+const jpos=[7,27,47,67,87];
+function initB(){
+  setTimeout(()=>document.getElementById('pbf').style.width='68%',400);
+  if(ST.capIv)clearInterval(ST.capIv);
+  runCap(); ST.capIv=setInterval(runCap,7500);
+}
+function runCap(){
+  const mv=document.getElementById('jmv');
+  const jp=document.getElementById('jp');
+  for(let i=0;i<5;i++){
+    const d=document.getElementById('jd'+i);
+    d.classList.remove('on'); d.style.transform='scale(1)';
+  }
+  jp.style.width='0%'; mv.style.left='7%';
+  let step=0;
+  (function nx(){
+    if(step>=5){spawnConf(document.getElementById('jw'));return;}
+    mv.style.left=jpos[step]+'%';
+    const d=document.getElementById('jd'+step);
+    d.classList.add('on'); d.style.transform='scale(1.3)';
+    setTimeout(()=>d.style.transform='scale(1)',300);
+    jp.style.width=(step/(jpos.length-1)*100)+'%';
+    step++; setTimeout(nx,step<5?900:0);
+  })();
+}
+
+// ─────────────────────────────
+// CARTE
+// ─────────────────────────────
+function renderMap(){
+  const g=document.getElementById('bgg'); g.innerHTML='';
+  ST.bins.forEach(bin=>{
+    if(ST.activeFilter!=='all'&&bin.t!==ST.activeFilter)return;
+    const col=bc[bin.t];
+    const grp=document.createElementNS('http://www.w3.org/2000/svg','g');
+    grp.setAttribute('cursor','pointer');
+    grp.onclick=()=>showBin(bin);
+    const ring=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    ring.setAttribute('cx',bin.x); ring.setAttribute('cy',bin.y);
+    ring.setAttribute('r',bin.full?'14':'11');
+    ring.setAttribute('fill',col); ring.setAttribute('opacity','.2');
+    ring.style.animation=`bp ${bin.full?'0.8':'2.2'}s ease-in-out infinite`;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',bin.x); c.setAttribute('cy',bin.y);
+    c.setAttribute('r','8'); c.setAttribute('fill',col);
+    c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','2');
+    const tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+    tx.setAttribute('x',bin.x); tx.setAttribute('y',bin.y+1);
+    tx.setAttribute('text-anchor','middle'); tx.setAttribute('dominant-baseline','central');
+    tx.setAttribute('font-size','7'); tx.setAttribute('fill','#fff'); tx.setAttribute('font-weight','900');
+    tx.textContent={plastic:'P',paper:'K',caps:'B',gen:'G'}[bin.t];
+    if(bin.full){
+      const a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      a.setAttribute('cx',bin.x+6); a.setAttribute('cy',bin.y-6);
+      a.setAttribute('r','4'); a.setAttribute('fill','#ff1744');
+      a.setAttribute('stroke','#fff'); a.setAttribute('stroke-width','1.2');
+      grp.appendChild(a);
+    }
+    grp.appendChild(ring); grp.appendChild(c); grp.appendChild(tx);
+    g.appendChild(grp);
+  });
+}
+function showBin(bin){
+  const el=document.getElementById('binfo');
+  el.style.display='block'; el.style.borderLeftColor=bc[bin.t];
+  document.getElementById('bname').textContent=bin.n;
+  document.getElementById('bloc').textContent='📍 '+bin.l;
+  document.getElementById('bstat').textContent=bin.s;
+  const bb=document.getElementById('bbadge');
+  bb.textContent=bn[bin.t];
+  bb.style.cssText=`background:${bc[bin.t]}22;color:${bc[bin.t]};padding:3px 9px;border-radius:20px;font-size:9px;font-weight:800;`;
+}
+function filt(type,btn){
+  ST.activeFilter=type;
+  document.getElementById('binfo').style.display='none';
+  document.querySelectorAll('.mf').forEach(b=>{b.className='mf';});
+  btn.className='mf on';
+  renderMap();
+}
+// Inject bp keyframe for SVG
+const bpStyle=document.createElement('style');
+bpStyle.textContent='@keyframes bp{0%,100%{transform:scale(1);}50%{transform:scale(1.22);}}';
+document.head.appendChild(bpStyle);
+
+// ─────────────────────────────
+// LEADERBOARD + BOUTIQUE
+// ─────────────────────────────
+function renderLB(){
+  const lb=[...getLb()].sort((a,b)=>b.pts-a.pts);
+  // Mes jetons
+  const myName=document.getElementById('mn')?.value.trim().toLowerCase();
+  const myIdx=myName?lb.findIndex(p=>p.name.toLowerCase()===myName):-1;
+  const myTok=myIdx>=0&&myIdx<10?TOKS[myIdx]:0;
+  document.getElementById('myTok').textContent=myTok>0?myTok+' jetons':'0 jeton';
+
+  // Podium
+  const pod=document.getElementById('podium');
+  if(lb.length===0){
+    pod.innerHTML=`<div style="text-align:center;padding:24px 0;color:#888;">
+      <div style="font-size:36px;margin-bottom:6px;">🏆</div>
+      <div style="font-size:13px;font-weight:800;color:#1a2e20;margin-bottom:4px;">Aucun classement pour l'instant</div>
+      <div style="font-size:11px;font-weight:600;">Sois le premier à ajouter tes points !</div>
+    </div>`;
+  } else if(lb.length>=3){
+    const medal=['🥇','🥈','🥉'];
+    const bgm=['linear-gradient(180deg,#FFD700,#FFC107)','linear-gradient(180deg,#B0BEC5,#9E9E9E)','linear-gradient(180deg,#CD7F32,#A1887F)'];
+    const h=[105,80,65];
+    const ord=[lb[1],lb[0],lb[2]];
+    pod.innerHTML=`<div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:155px;padding:14px 6px 0;">
+      ${ord.map((p,i)=>{
+        if(!p)return'';
+        const ini=p.name.substring(0,2).toUpperCase();
+        return `<div style="display:flex;flex-direction:column;align-items:center;width:33%;">
+          <div style="width:38px;height:38px;border-radius:50%;background:${p.col};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;border:2.5px solid #fff;margin-bottom:4px;">${ini}</div>
+          <div style="font-size:9px;font-weight:800;color:#1a2e20;text-align:center;line-height:1.2;margin-bottom:3px;">${p.name}</div>
+          <div style="font-size:10px;font-weight:900;color:${p.col};margin-bottom:3px;">${p.pts.toLocaleString('fr')} pts</div>
+          <div style="width:76px;border-radius:8px 8px 0 0;background:${bgm[i]};display:flex;align-items:flex-start;justify-content:center;padding-top:7px;font-size:18px;height:${h[i]}px;">${medal[i]}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  } else {
+    pod.innerHTML=`<div style="text-align:center;padding:16px 0;font-size:12px;color:#888;font-weight:700;">Encore ${3-lb.length} participant(s) pour le podium 🏆</div>`;
+  }
+
+  // Liste
+  const list=document.getElementById('lbList');
+  if(lb.length===0){
+    list.innerHTML=`<div style="text-align:center;padding:16px;color:#888;">
+      <div style="font-size:32px;margin-bottom:6px;">🌱</div>
+      <div style="font-size:11px;font-weight:700;">Le classement est vide — sois le premier !</div>
+    </div>`;
+  } else {
+    list.innerHTML=lb.map((p,i)=>{
+      const rk=i+1;
+      const tok=rk<=10?TOKS[i]:0;
+      const ini=p.name.substring(0,2).toUpperCase();
+      return `<div class="lbrow${rk<=10?' gold':''}">
+        <div class="rk" style="${rk<=3?`background:${p.col}22;color:${p.col}`:''}">${rk<=3?['🥇','🥈','🥉'][rk-1]:rk}</div>
+        <div class="av" style="background:${p.col}">${ini}</div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:800;color:#1a2e20;">${p.name} <span style="font-size:9px;color:#888;font-weight:600;">${p.cls}</span></div>
+          ${tok>0?`<div style="font-size:9px;background:rgba(255,184,0,.15);color:#B8860B;border-radius:20px;padding:2px 7px;font-weight:800;display:inline-block;margin-top:2px;">🪙 ${tok} jetons</div>`:''}
+        </div>
+        <div style="font-size:13px;font-weight:900;color:${p.col}">${p.pts.toLocaleString('fr')} pts</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function buy(type,cost){
+  const names={cinema:'Ticket de cinéma',tshirt:'T-shirt EcoleVerte',stylo:'Stylo recyclé',gourde:'Gourde inox'};
+  const emj={cinema:'🎬',tshirt:'👕',stylo:'✏️',gourde:'🫙'};
+  const lb=[...getLb()].sort((a,b)=>b.pts-a.pts);
+  const myName=document.getElementById('mn')?.value.trim().toLowerCase();
+  const myIdx=myName?lb.findIndex(p=>p.name.toLowerCase()===myName):-1;
+  const myTok=myIdx>=0&&myIdx<10?TOKS[myIdx]:0;
+  const canBuy=myTok>=cost;
+  document.getElementById('shopSh').innerHTML=`
+    <div style="padding:14px 0;">
+      <div style="font-size:44px;margin-bottom:8px;">${emj[type]}</div>
+      <div style="font-size:15px;font-weight:800;color:#1a2e20;margin-bottom:4px;">${names[type]}</div>
+      <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:14px;">🪙 ${cost} jetons requis</div>
+      <div style="font-size:12px;color:#888;font-weight:600;margin-bottom:14px;">Tes jetons : <strong style="color:#1a2e20;">${myTok}</strong></div>
+      ${canBuy
+        ?`<button class="btn go" onclick="confirmBuy('${names[type]}')">Confirmer l'achat 🎉</button>`
+        :`<div style="background:#fff3e0;border-radius:12px;padding:11px;margin-bottom:10px;font-size:12px;font-weight:700;color:#e65100;">Il te manque ${cost-myTok} jetons.<br>Continue à recycler pour en gagner !</div>
+          <button class="btn out" onclick="document.getElementById('shopMod').classList.remove('on')">Fermer</button>`
+      }
+    </div>`;
+  document.getElementById('shopMod').classList.add('on');
+}
+function confirmBuy(name){
+  document.getElementById('shopMod').classList.remove('on');
+  toast('🎉 '+name+' réservé ! Passe à l\'administration pour le récupérer.');
+  spawnConf(document.querySelector('#s4 .shop-grid'));
+}
+function closeShop(e){if(e.target.id==='shopMod')document.getElementById('shopMod').classList.remove('on');}
+
+// MODAL POINTS
+function openModal(){document.getElementById('mod').classList.add('on');}
+function closeMod(e){if(e.target.id==='mod')document.getElementById('mod').classList.remove('on');}
+function sAct(b,p){document.querySelectorAll('.ab').forEach(x=>x.classList.remove('on'));b.classList.add('on');ST.selPts=p;}
+function subPts(){
+  const name=document.getElementById('mn').value.trim();
+  const cls=document.getElementById('mc').value.trim();
+  if(!name){toast('Saisis ton prénom !');return;}
+  document.getElementById('mod').classList.remove('on');
+  const lb=getLb();
+  const COLS=['#e91e8c','#2d6a4f','#0288d1','#f59e0b','#7b1fa2','#e65100','#00695c','#c62828','#0277bd','#558b2f'];
+  const ex=lb.find(p=>p.name.toLowerCase()===name.toLowerCase());
+  if(ex)ex.pts+=ST.selPts;
+  else lb.push({name,cls:cls||'?',pts:ST.selPts,bouchons:0,col:COLS[lb.length%COLS.length]});
+  saveLb(lb);
+  floatScore(ST.selPts);
+  toast('+'+ST.selPts+' pts pour '+name+' ! 🌿');
+  renderLB();
+}
+
+// ─────────────────────────────
+// DON
+// ─────────────────────────────
+function initDon(){renderDonList();updateImp();}
+function selA(btn,amt){
+  document.querySelectorAll('.am').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); ST.donAmt=amt;
+  document.getElementById('camt').value='';
+  document.getElementById('dshow').textContent=amt+' DT';
+  document.getElementById('dtotal').textContent=amt+' DT';
+  updateImp();
+}
+function setCA(v){
+  const a=parseFloat(v)||0; ST.donAmt=a;
+  document.querySelectorAll('.am').forEach(b=>b.classList.remove('on'));
+  document.getElementById('dshow').textContent=a+' DT';
+  document.getElementById('dtotal').textContent=a+' DT';
+  updateImp();
+}
+function selP(btn){
+  document.getElementById('pms').querySelectorAll('button').forEach(b=>{b.className='btn out';b.style.cssText='padding:9px;margin:0;font-size:10px;';});
+  btn.style.background='#0d47a1';btn.style.color='#fff';btn.style.borderColor='#0d47a1';
+}
+function updateImp(){
+  const a=ST.donAmt;
+  const rows=[];
+  if(a>=2)rows.push({a:'2 DT',l:'1 sac poubelle de tri pour le lycée'});
+  if(a>=5)rows.push({a:'5 DT',l:'autocollants de sensibilisation'});
+  if(a>=10)rows.push({a:'10 DT',l:'contribution à une nouvelle poubelle de tri'});
+  if(a>=20)rows.push({a:'20 DT',l:'financement d\'une collecte Bouchons d\'Amour'});
+  if(a>=50)rows.push({a:'50 DT',l:'campagne de recyclage pour une classe'});
+  if(!rows.length)rows.push({a:'?',l:'Choisis un montant pour voir l\'impact'});
+  document.getElementById('dimp').innerHTML=rows.map(r=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #eee;font-size:11px;color:#888;font-weight:600;">
+      <span style="font-size:13px;font-weight:900;color:#0d47a1;min-width:50px;">${r.a}</span>${r.l}
+    </div>`).join('');
+}
+function confDon(){
+  if(ST.donAmt<=0){toast('Saisis un montant valide.');return;}
+  ST.totalDon+=ST.donAmt;
+  ST.dons.unshift({n:'Toi 💚',a:ST.donAmt,m:'Merci pour ton don !'});
+  document.getElementById('totcol').textContent=ST.totalDon.toLocaleString('fr')+' DT';
+  renderDonList();
+  spawnConf(document.getElementById('dtotal'));
+  toast('💙 Don de '+ST.donAmt+' DT confirmé ! Merci !');
+}
+function renderDonList(){
+  document.getElementById('donlist').innerHTML=ST.dons.slice(0,5).map(d=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #eee;">
+      <div style="width:30px;height:30px;border-radius:50%;background:#0d47a1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;">${d.n[0]}</div>
+      <div style="flex:1;"><div style="font-size:12px;font-weight:800;color:#1a2e20;">${d.n}</div><div style="font-size:10px;color:#888;font-weight:600;">${d.m}</div></div>
+      <div style="font-size:13px;font-weight:900;color:#0d47a1;">+${d.a} DT</div>
+    </div>`).join('');
+}
+
+// ─────────────────────────────
+// UTILITAIRES
+// ─────────────────────────────
+function floatScore(pts){
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;left:50%;top:35%;font-size:20px;font-weight:900;color:#2d6a4f;pointer-events:none;z-index:999;white-space:nowrap;';
+  el.textContent='+'+pts+' pts 🌿';
+  el.style.animation='none';
+  document.body.appendChild(el);
+  let t0=null;
+  requestAnimationFrame(function r(ts){
+    if(!t0)t0=ts;
+    const p=(ts-t0)/1200;
+    el.style.transform=`translateX(-50%) translateY(${-p*50}px)`;
+    el.style.opacity=1-p;
+    if(p<1)requestAnimationFrame(r); else el.remove();
+  });
+}
+function spawnConf(target){
+  if(!target)return;
+  const rect=target.getBoundingClientRect();
+  const cols=['#e91e8c','#ff6b35','#2d9b5e','#0288d1','#f59e0b','#7b1fa2'];
+  for(let i=0;i<14;i++){
+    const c=document.createElement('div');
+    c.className='cfp';
+    c.style.background=cols[i%cols.length];
+    c.style.left=(rect.left+rect.width/2)+'px';
+    c.style.top=(rect.top+rect.height/2)+'px';
+    c.style.borderRadius=Math.random()>.5?'50%':'3px';
+    c.style.setProperty('--dx',(Math.random()*100-50)+'px');
+    c.style.setProperty('--dy',(Math.random()*-80-10)+'px');
+    c.style.animation=`cf .9s ease forwards ${Math.random()*.25}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1300);
+  }
+}
+let toastT=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('on'),2700);
+}
+
+// INIT
+setTimeout(()=>initAcc(),200);
+</script>
+</body>
+</html>
